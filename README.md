@@ -8,23 +8,22 @@ ship management company in Charleston, SC.
 - `index.html` — the homepage (single static file, no build step)
 - `assets/` — logo and leadership photo
 
-## Hosting on Porkbun
+## Hosting: GitHub Pages at richoceanus.us
 
-1. Buy/attach a **Static Hosting** plan in the Porkbun dashboard and point
-   it at this domain (e.g. `richocean.us` or `richocean.com` — confirm
-   which is canonical before going live).
-2. In the hosting panel's **GitHub Connect** section, link this repo and
-   branch (`main`). Porkbun will pull `index.html` and `assets/` directly —
-   no workflow file needed for that path.
-3. Alternatively, use the included GitHub Actions workflow
-   (`.github/workflows/deploy-porkbun.yml`) to push over FTP on every
-   commit to `main`. It expects three repo secrets:
-   - `PORKBUN_FTP_HOST`
-   - `PORKBUN_FTP_USER`
-   - `PORKBUN_FTP_PASSWORD`
+The site is served by **GitHub Pages** from the `main` branch (root folder).
+Every push to `main` goes live within a minute or two.
 
-   Only set this up if you prefer FTP push over Porkbun's native GitHub
-   Connect — don't run both at once.
+- `CNAME` holds the custom domain (`richoceanus.us`). Don't delete it.
+- Repo Settings → Pages: source = *Deploy from a branch*, `main` / `/ (root)`,
+  custom domain `richoceanus.us`, **Enforce HTTPS** on.
+- DNS at Porkbun:
+  - `ALIAS  richoceanus.us      → peterbwalker.github.io`
+  - `CNAME  www.richoceanus.us  → peterbwalker.github.io`
+  - `TXT    _github-pages-challenge-peterbwalker` (domain verification —
+    protects the domain from being claimed by another GitHub account)
+
+The old Porkbun FTP workflow (`.github/workflows/deploy-porkbun.yml`) is kept
+for reference but only runs if started by hand.
 
 ## DNS / Google Workspace
 

@@ -10,9 +10,9 @@ name: Deploy to Porkbun (FTP)
 #   PORKBUN_FTP_USER
 #   PORKBUN_FTP_PASSWORD
 
+# The live site is served by GitHub Pages (see CNAME), so this only runs
+# when started by hand from the Actions tab.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
