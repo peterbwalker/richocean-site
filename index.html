@@ -10,7 +10,6 @@
 <style>
   :root{
     --navy:#0000AA;
-    --navy-2:#0A0A8F;
     --navy-deep:#00006B;
     --heading:#00007A;
     --accent:#0000AA;
@@ -27,13 +26,18 @@
   a{color:var(--heading); text-decoration:none;}
   a:hover{color:var(--accent);}
   h1,h2,h3{font-family:'Cormorant Garamond', serif; margin:0;}
+  @media (max-width: 900px){
+    .ro-nav{display:none !important;}
+    .ro-pad{padding-left:24px !important; padding-right:24px !important;}
+    .ro-stack{flex-direction:column !important; align-items:stretch !important;}
+  }
 </style>
 </head>
 <body>
 <div style="width:100%; display:flex; flex-direction:column;">
 
   <!-- HEADER -->
-  <header style="position:sticky; top:0; z-index:20; width:100%; box-sizing:border-box; background:var(--bg); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:14px 64px;">
+  <header class="ro-pad" style="position:sticky; top:0; z-index:20; width:100%; box-sizing:border-box; background:var(--bg); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:24px; padding:14px 64px;">
     <a href="#top" style="display:flex; align-items:center; gap:14px;">
       <img src="assets/logo.png" alt="Rich Ocean logo" style="width:60px; height:34px; display:block; border-radius:2px;">
       <div style="display:flex; flex-direction:column; line-height:1.15;">
@@ -41,49 +45,83 @@
         <span style="font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500; font-size:12px; letter-spacing:0.04em; color:var(--accent);">Rich Ocean US Inc.</span>
       </div>
     </a>
-    <nav style="display:flex; align-items:center; gap:32px;">
+    <nav class="ro-nav" style="display:flex; align-items:center; gap:28px;">
       <a href="#about" style="color:var(--ink); font-weight:500; font-size:14.5px;">About</a>
+      <a href="#fleet" style="color:var(--ink); font-weight:500; font-size:14.5px;">Fleet</a>
       <a href="#opportunity" style="color:var(--ink); font-weight:500; font-size:14.5px;">The Opportunity</a>
-      <a href="#leadership" style="color:var(--ink); font-weight:500; font-size:14.5px;">Leadership</a>
+      <a href="#capabilities" style="color:var(--ink); font-weight:500; font-size:14.5px;">Capabilities</a>
       <a href="#operate" style="color:var(--ink); font-weight:500; font-size:14.5px;">How We Operate</a>
+      <a href="#leadership" style="color:var(--ink); font-weight:500; font-size:14.5px;">Leadership</a>
     </nav>
-    <a href="#contact" style="background:var(--navy); color:var(--white); font-weight:600; font-size:14.5px; padding:11px 22px; border-radius:3px;">Contact Us</a>
+    <a href="#contact" style="background:var(--navy); color:var(--white); font-weight:600; font-size:14.5px; padding:11px 22px; border-radius:3px; white-space:nowrap;">Contact Us</a>
   </header>
 
   <!-- HERO -->
-  <section id="top" style="width:100%; box-sizing:border-box; padding:88px 64px 80px; display:flex; justify-content:center;">
-    <div style="width:100%; max-width:1200px; display:flex; align-items:center; gap:72px;">
+  <section id="top" class="ro-pad" style="width:100%; box-sizing:border-box; padding:88px 64px 80px; display:flex; justify-content:center;">
+    <div class="ro-stack" style="width:100%; max-width:1200px; display:flex; align-items:center; gap:72px;">
       <div style="flex:1; display:flex; flex-direction:column; gap:26px;">
-        <span style="font-size:13px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent);">Charleston, South Carolina &middot; US-Flag Maritime Management</span>
+        <span style="font-size:13px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent);">US-Flag Maritime &middot; Charleston, South Carolina</span>
         <h1 style="font-size:50px; line-height:1.14; font-weight:600; color:var(--heading);">A US-flag maritime platform, built with intent.</h1>
-        <p style="font-size:18px; line-height:1.65; color:var(--ink-soft); max-width:480px; margin:0;">Rich Ocean US Inc. manages ocean-going multipurpose cargo vessels under the US flag, with a primary focus on government and military cargo employment through the VISA program administered by MARAD and Military Sealift Command.</p>
+        <p style="font-size:18px; line-height:1.65; color:var(--ink-soft); max-width:500px; margin:0;">Rich Ocean US Inc. manages ocean-going multipurpose cargo vessels under the US flag in direct support of America's national security sealift capacity &mdash; open to all cargo owners with the need, and committed to delivering high-value returns.</p>
         <div style="display:flex; gap:16px; flex-wrap:wrap;">
           <a href="#about" style="background:var(--navy); color:var(--white); font-weight:600; font-size:15.5px; padding:14px 28px; border-radius:3px;">Learn About ROUSI</a>
-          <a href="#contact" style="background:transparent; color:var(--heading); font-weight:600; font-size:15.5px; padding:14px 28px; border-radius:3px; border:1.5px solid var(--navy);">Contact Us</a>
+          <a href="#contact" style="background:transparent; color:var(--heading); font-weight:600; font-size:15.5px; padding:13px 28px; border-radius:3px; border:1.5px solid var(--navy);">Contact Us</a>
         </div>
       </div>
+
+      <!-- Compass rose (Philip's concept, brand palette) -->
       <div style="flex:1; display:flex; justify-content:center;">
-        <div style="width:100%; max-width:480px; aspect-ratio:1/1; box-sizing:border-box; background:var(--navy); border-radius:12px; display:flex; align-items:center; justify-content:center; padding:36px; position:relative; overflow:hidden;">
-          <svg width="100%" height="100%" viewBox="0 0 400 400" fill="none">
-            <circle cx="200" cy="200" r="150" stroke="var(--line-dark)" stroke-width="1"/>
-            <circle cx="200" cy="200" r="110" stroke="var(--line-dark)" stroke-width="1"/>
-            <circle cx="200" cy="200" r="70" stroke="var(--line-dark)" stroke-width="1"/>
-            <line x1="200" y1="20" x2="200" y2="380" stroke="var(--line-dark)" stroke-width="1"/>
-            <line x1="20" y1="200" x2="380" y2="200" stroke="var(--line-dark)" stroke-width="1"/>
-            <path d="M200 60 L212 110 L200 100 L188 110 Z" fill="var(--accent-bright)"/>
-            <text x="200" y="48" text-anchor="middle" fill="var(--accent-bright)" font-size="13" font-family="Cormorant Garamond, serif" font-weight="600">N</text>
-            <text x="200" y="368" text-anchor="middle" fill="#8F9AE0" font-size="12" font-family="Cormorant Garamond, serif">S</text>
-            <text x="30" y="205" text-anchor="middle" fill="#8F9AE0" font-size="12" font-family="Cormorant Garamond, serif">W</text>
-            <text x="370" y="205" text-anchor="middle" fill="#8F9AE0" font-size="12" font-family="Cormorant Garamond, serif">E</text>
-            <circle cx="200" cy="200" r="5" fill="var(--accent-bright)"/>
-            <circle cx="200" cy="200" r="3" fill="var(--navy)"/>
-            <path d="M200 200 Q270 150 340 90" stroke="var(--accent)" stroke-width="1.2" fill="none" stroke-dasharray="3 5" opacity="0.8"/>
-            <path d="M200 200 Q120 130 60 60" stroke="var(--accent)" stroke-width="1.2" fill="none" stroke-dasharray="3 5" opacity="0.8"/>
-            <path d="M200 200 Q280 260 350 330" stroke="var(--accent)" stroke-width="1.2" fill="none" stroke-dasharray="3 5" opacity="0.6"/>
-            <circle cx="340" cy="90" r="3" fill="var(--accent-bright)"/>
-            <circle cx="60" cy="60" r="3" fill="var(--accent-bright)"/>
-            <circle cx="350" cy="330" r="3" fill="var(--accent-bright)"/>
-            <text x="200" y="222" text-anchor="middle" fill="var(--white)" font-size="11" font-family="Source Sans 3, sans-serif" letter-spacing="1.5">CHARLESTON</text>
+        <div style="width:100%; max-width:480px; box-sizing:border-box; background:var(--navy); border-radius:12px; display:flex; align-items:center; justify-content:center; padding:32px 28px 24px;">
+          <svg width="100%" viewBox="0 0 420 470" fill="none" role="img" aria-label="Compass rose centered on Charleston headquarters">
+            <g stroke="#3A3AC8" stroke-width="1" stroke-dasharray="3 5">
+              <line x1="210" y1="210" x2="410" y2="90"/>
+              <line x1="210" y1="210" x2="400" y2="380"/>
+              <line x1="210" y1="210" x2="40" y2="40"/>
+              <line x1="210" y1="210" x2="15" y2="330"/>
+            </g>
+            <circle cx="210" cy="210" r="165" stroke="#3A3AC8" stroke-width="1"/>
+            <circle cx="210" cy="210" r="120" stroke="#3A3AC8" stroke-width="0.75"/>
+            <g stroke="#8F9AE0" stroke-width="1">
+              <line x1="210" y1="45" x2="210" y2="57"/>
+              <line x1="210" y1="363" x2="210" y2="375"/>
+              <line x1="45" y1="210" x2="57" y2="210"/>
+              <line x1="363" y1="210" x2="375" y2="210"/>
+              <line x1="293" y1="67" x2="290" y2="72"/>
+              <line x1="353" y1="127" x2="348" y2="130"/>
+              <line x1="353" y1="293" x2="348" y2="290"/>
+              <line x1="293" y1="353" x2="290" y2="348"/>
+              <line x1="127" y1="353" x2="130" y2="348"/>
+              <line x1="67" y1="293" x2="72" y2="290"/>
+              <line x1="67" y1="127" x2="72" y2="130"/>
+              <line x1="127" y1="67" x2="130" y2="72"/>
+            </g>
+            <!-- intercardinal points -->
+            <polygon points="291,129 269,164 210,210 256,151" fill="#8F9AE0"/>
+            <polygon points="129,129 151,164 210,210 164,151" fill="#8F9AE0"/>
+            <polygon points="291,291 269,256 210,210 256,269" fill="#8F9AE0"/>
+            <polygon points="129,291 151,256 210,210 164,269" fill="#8F9AE0"/>
+            <!-- cardinal points, two-tone -->
+            <polygon points="210,50 222,140 210,210" fill="#FFFFFF"/>
+            <polygon points="210,50 198,140 210,210" fill="#B4BDF3"/>
+            <polygon points="210,370 198,280 210,210" fill="#FFFFFF"/>
+            <polygon points="210,370 222,280 210,210" fill="#B4BDF3"/>
+            <polygon points="370,210 280,222 210,210" fill="#FFFFFF"/>
+            <polygon points="370,210 280,198 210,210" fill="#B4BDF3"/>
+            <polygon points="50,210 140,198 210,210" fill="#FFFFFF"/>
+            <polygon points="50,210 140,222 210,210" fill="#B4BDF3"/>
+            <!-- center disc -->
+            <circle cx="210" cy="210" r="74" fill="#00006B" stroke="#B4BDF3" stroke-width="1"/>
+            <text x="210" y="190" text-anchor="middle" fill="#B4BDF3" font-size="10" font-weight="700" letter-spacing="3" font-family="Source Sans 3, sans-serif">HQ</text>
+            <text x="210" y="214" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="600" letter-spacing="1.5" font-family="Cormorant Garamond, serif">CHARLESTON</text>
+            <text x="210" y="234" text-anchor="middle" fill="#B4BDF3" font-size="10" letter-spacing="1" font-family="Source Sans 3, sans-serif">32&#176;46&#8242;N &#183; 79&#176;55&#8242;W</text>
+            <!-- labels -->
+            <text x="210" y="30" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" letter-spacing="3" font-family="Source Sans 3, sans-serif">RICH OCEAN US</text>
+            <text x="210" y="398" text-anchor="middle" fill="#B4BDF3" font-size="14" font-weight="600" font-family="Cormorant Garamond, serif">S</text>
+            <text x="397" y="215" text-anchor="middle" fill="#B4BDF3" font-size="14" font-weight="600" font-family="Cormorant Garamond, serif">E</text>
+            <text x="23" y="215" text-anchor="middle" fill="#B4BDF3" font-size="14" font-weight="600" font-family="Cormorant Garamond, serif">W</text>
+            <line x1="40" y1="446" x2="80" y2="446" stroke="#3A3AC8" stroke-width="1"/>
+            <text x="210" y="450" text-anchor="middle" fill="#B4BDF3" font-size="10.5" font-weight="700" letter-spacing="2" font-family="Source Sans 3, sans-serif">BUILT FOR WHERE US MARITIME IS GOING</text>
+            <line x1="340" y1="446" x2="380" y2="446" stroke="#3A3AC8" stroke-width="1"/>
           </svg>
         </div>
       </div>
@@ -91,8 +129,8 @@
   </section>
 
   <!-- CREDIBILITY STRIP -->
-  <section style="width:100%; box-sizing:border-box; background:var(--navy); padding:22px 64px; display:flex; justify-content:center;">
-    <div style="width:100%; max-width:1200px; display:flex; flex-wrap:wrap; justify-content:center; gap:40px;">
+  <section class="ro-pad" style="width:100%; box-sizing:border-box; background:var(--navy); padding:22px 64px; display:flex; justify-content:center;">
+    <div style="width:100%; max-width:1200px; display:flex; flex-wrap:wrap; justify-content:center; gap:16px 40px;">
       <span style="font-size:13px; color:#D6DBF5; font-weight:500;">UEI <span style="color:var(--white); font-weight:600;">J9V5P2BFQ9G3</span></span>
       <span style="font-size:13px; color:#D6DBF5; font-weight:500;">CAGE <span style="color:var(--white); font-weight:600;">22Q04</span></span>
       <span style="font-size:13px; color:#D6DBF5; font-weight:500;">NAICS <span style="color:var(--white); font-weight:600;">483111 &mdash; Deep Sea Freight Transportation</span></span>
@@ -101,113 +139,201 @@
   </section>
 
   <!-- ABOUT -->
-  <section id="about" style="width:100%; box-sizing:border-box; padding:104px 64px; display:flex; justify-content:center;">
-    <div style="width:100%; max-width:1200px; display:flex; flex-direction:column; gap:48px;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap;">
-        <div style="max-width:620px; display:flex; flex-direction:column; gap:14px;">
-          <span style="font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);">Who We Are</span>
-          <h2 style="font-size:34px; font-weight:600; color:var(--heading);">A US-flag platform built with intent.</h2>
-        </div>
+  <section id="about" class="ro-pad" style="width:100%; box-sizing:border-box; padding:104px 64px; display:flex; justify-content:center;">
+    <div style="width:100%; max-width:1200px; display:flex; flex-direction:column; gap:40px;">
+      <div style="max-width:720px; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);">Who We Are</span>
+        <h2 style="font-size:34px; font-weight:600; color:var(--heading);">A US-flag platform built with intent.</h2>
       </div>
-      <p style="font-size:17px; line-height:1.7; color:var(--ink-soft); max-width:860px; margin:0;">Rich Ocean US Inc. is a US-flag maritime ship management company incorporated in Delaware and headquartered in Charleston, South Carolina. We manage ocean-going multipurpose cargo vessels under the US flag, with a primary focus on US Government and military cargo employment through the Voluntary Intermodal Sealift Agreement (VISA) program administered by the Maritime Administration (MARAD) and Military Sealift Command (MSC). We entered this market deliberately &mdash; with capital, a specific vessel, a regulatory plan, and a long-term commitment to US maritime resilience.</p>
-
-      <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:32px; margin-top:8px;">
+      <p style="font-size:17px; line-height:1.7; color:var(--ink-soft); max-width:860px; margin:0;">Rich Ocean US Inc. is a US-flag maritime ship management company headquartered in Charleston, South Carolina. We manage ocean-going multipurpose cargo vessels under the US flag in direct support of America's national security sealift fleet &mdash; while remaining available to all cargo owners with the need and the expectation of a high-value return. We entered this market deliberately &mdash; with capital, a specific vessel, a regulatory plan, and a long-term commitment to US maritime resilience.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:32px;">
         <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:36px; display:flex; flex-direction:column; gap:14px;">
-          <h3 style="font-size:22px; font-weight:600; color:var(--heading);">Vision</h3>
-          <p style="font-size:15.5px; line-height:1.7; color:var(--ink-soft); margin:0;">A resilient, professionally operated US-flag maritime platform &mdash; commercially sound today, built for the next generation of advanced propulsion tomorrow. Near term: a credible, compliant VISA/MSC operating record with our first vessel. Medium term: a multi-vessel fleet backed by Title XI financing. Long term: an operator-integrator in the emerging US maritime nuclear propulsion ecosystem.</p>
+          <h3 style="font-size:24px; font-weight:600; color:var(--heading);">Vision</h3>
+          <p style="font-size:15.5px; line-height:1.7; color:var(--ink-soft); margin:0;">A resilient, professionally operated US-flag maritime platform &mdash; commercially sound today, built for the next generation of advanced propulsion tomorrow. Near term: an established government cargo operating record with our first vessel. Medium term: a multi-vessel fleet backed by Title XI financing. Long term: an operator-integrator in the emerging US maritime nuclear propulsion ecosystem.</p>
         </div>
         <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:36px; display:flex; flex-direction:column; gap:14px;">
-          <h3 style="font-size:22px; font-weight:600; color:var(--heading);">Mission</h3>
+          <h3 style="font-size:24px; font-weight:600; color:var(--heading);">Mission</h3>
           <p style="font-size:15.5px; line-height:1.7; color:var(--ink-soft); margin:0;">To establish and operate a trusted US maritime management platform that delivers compliant, high-credibility government cargo services &mdash; while building the workforce, governance, and regulatory relationships required to lead the transformation of US maritime propulsion.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- THE OPPORTUNITY -->
-  <section id="opportunity" style="width:100%; box-sizing:border-box; background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:104px 64px; display:flex; justify-content:center;">
-    <div style="width:100%; max-width:1200px; display:flex; flex-direction:column; gap:48px;">
+  <!-- FLEET -->
+  <section id="fleet" class="ro-pad" style="width:100%; box-sizing:border-box; background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:104px 64px; display:flex; justify-content:center;">
+    <div style="width:100%; max-width:1200px; display:flex; flex-direction:column; gap:40px;">
       <div style="max-width:720px; display:flex; flex-direction:column; gap:14px;">
-        <span style="font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);">The Opportunity</span>
-        <h2 style="font-size:34px; font-weight:600; color:var(--heading);">A structured market. A defined pathway.</h2>
-        <p style="font-size:16.5px; line-height:1.7; color:var(--ink-soft); margin:0;">MARAD, MSC, and USTRANSCOM have consistently signaled that US-flag capacity is a national security gap, not a market in equilibrium. Rich Ocean US Inc. enters this market to add capacity alongside experienced operators &mdash; not to displace them.</p>
+        <span style="font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);">Our Fleet</span>
+        <h2 style="font-size:34px; font-weight:600; color:var(--heading);">Built for the mission.</h2>
+        <p style="font-size:16.5px; line-height:1.7; color:var(--ink-soft); margin:0;">Rich Ocean US Inc. manages ocean-going cargo vessels selected for their versatility, reliability, and suitability for US government cargo employment. Each vessel is managed to the highest standards of safety, compliance, and operational performance.</p>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px;">
+      <div style="background:var(--white); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column;">
+        <!-- Vessel photo placeholder: replace with Rich Eagle photo -->
+        <div style="position:relative; height:280px; background:var(--navy-deep); display:flex; align-items:center; justify-content:center;">
+          <svg width="70%" viewBox="0 0 500 120" fill="none" aria-hidden="true" style="max-width:560px;">
+            <path d="M20 78 H480 L456 104 H44 Z" stroke="#B4BDF3" stroke-width="1.5"/>
+            <path d="M60 78 V62 H400 V78" stroke="#B4BDF3" stroke-width="1.2"/>
+            <rect x="404" y="34" width="44" height="44" stroke="#B4BDF3" stroke-width="1.2"/>
+            <line x1="420" y1="34" x2="420" y2="16" stroke="#B4BDF3" stroke-width="1.2"/>
+            <g stroke="#8F9AE0" stroke-width="1.2">
+              <line x1="120" y1="62" x2="120" y2="22"/><line x1="120" y1="22" x2="160" y2="50"/>
+              <line x1="210" y1="62" x2="210" y2="22"/><line x1="210" y1="22" x2="250" y2="50"/>
+              <line x1="300" y1="62" x2="300" y2="22"/><line x1="300" y1="22" x2="340" y2="50"/>
+            </g>
+            <path d="M0 112 C 60 106, 120 118, 180 112 S 300 106, 360 112 S 460 118, 500 112" stroke="#3A3AC8" stroke-width="1.2"/>
+          </svg>
+          <span style="position:absolute; top:18px; right:22px; font-size:12px; color:#B4BDF3; font-style:italic;">Vessel photo to come</span>
+          <div style="position:absolute; left:28px; bottom:22px; display:flex; flex-direction:column; gap:2px;">
+            <span style="font-size:12px; font-weight:700; letter-spacing:0.14em; color:#B4BDF3;">MANAGED VESSEL</span>
+            <span style="font-family:'Cormorant Garamond', serif; font-size:34px; font-weight:600; color:var(--white); letter-spacing:0.04em;">RICH EAGLE</span>
+          </div>
+        </div>
+
+        <div style="padding:32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:24px 32px;">
+          <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);">Vessel type</span><span style="font-size:16px; font-weight:600; color:var(--heading);">Large Handy Bulk Carrier</span></div>
+          <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);">Flag</span><span style="font-size:16px; font-weight:600; color:var(--heading);">US flag (targeted 2027)</span></div>
+          <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);">Deadweight</span><span style="font-size:16px; font-weight:600; color:var(--heading);">[DWT]</span></div>
+          <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);">Built</span><span style="font-size:16px; font-weight:600; color:var(--heading);">[YEAR / YARD]</span></div>
+          <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);">IMO</span><span style="font-size:16px; font-weight:600; color:var(--heading);">[IMO NO.]</span></div>
+          <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);">Class</span><span style="font-size:16px; font-weight:600; color:var(--heading);">[CLASS SOCIETY]</span></div>
+          <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);">Length overall</span><span style="font-size:16px; font-weight:600; color:var(--heading);">[LOA] m</span></div>
+          <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);">Employment</span><span style="font-size:16px; font-weight:600; color:var(--heading);">Government cargo</span></div>
+        </div>
+        <p style="font-size:15px; line-height:1.7; color:var(--ink-soft); margin:0; padding:22px 32px 30px; border-top:1px solid var(--line);">Rich Eagle is the founding vessel of the Rich Ocean US fleet &mdash; a Large Handy Bulk Carrier selected for her commercial versatility and suitability for US government cargo employment. While classed as a bulk carrier, Rich Eagle is well-positioned to carry multipurpose and project cargo as opportunity presents. Under Rich Ocean management, she operates to the highest standards of safety, compliance, and environmental performance, with US flag registration targeted for 2027.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE OPPORTUNITY -->
+  <section id="opportunity" class="ro-pad" style="width:100%; box-sizing:border-box; padding:104px 64px; display:flex; justify-content:center;">
+    <div style="width:100%; max-width:1200px; display:flex; flex-direction:column; gap:40px;">
+      <div style="max-width:760px; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);">The Opportunity</span>
+        <h2 style="font-size:34px; font-weight:600; color:var(--heading);">Purpose-built to grow US cargo opportunity.</h2>
+        <p style="font-size:16.5px; line-height:1.7; color:var(--ink-soft); margin:0;">America's national security depends on a strong, capable US-flag fleet. Rich Ocean US Inc. is purpose-built to expand that capacity &mdash; adding vessels to the US registry, delivering high-value government cargo services, and developing the commercial and regulatory foundation for the next generation of American maritime.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:28px;">
         <div style="display:flex; flex-direction:column; gap:12px; padding:28px; border:1px solid var(--line); border-radius:8px;">
           <span style="font-family:'Cormorant Garamond', serif; font-size:30px; font-weight:600; color:var(--accent);">01</span>
-          <h3 style="font-size:18px; font-weight:600; color:var(--heading);">USDA Cargo Preference</h3>
-          <p style="font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin:0;">Food aid and agricultural commodities under the Cargo Preference Act (46 U.S.C. &sect;55305) provide the initial track record.</p>
+          <h3 style="font-size:20px; font-weight:600; color:var(--heading);">Supporting National Security Through Government Cargo</h3>
+          <p style="font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin:0;">Rich Ocean US Inc. vessels carry government cargo in direct support of national security sealift requirements &mdash; building a credible, compliant operating record with US government agencies from day one.</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px; padding:28px; border:1px solid var(--line); border-radius:8px;">
           <span style="font-family:'Cormorant Garamond', serif; font-size:30px; font-weight:600; color:var(--accent);">02</span>
-          <h3 style="font-size:18px; font-weight:600; color:var(--heading);">US Reflag &amp; VISA Enrollment</h3>
-          <p style="font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin:0;">US reflag and VISA application targeted for April 2027, as soon as the vessel is under US flag.</p>
+          <h3 style="font-size:20px; font-weight:600; color:var(--heading);">Expanding the US Flag Registry</h3>
+          <p style="font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin:0;">Every vessel we bring under US flag strengthens America's maritime industrial base. US flag registration is targeted for 2027 &mdash; opening our fleet to the full range of government and commercial cargo employment.</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px; padding:28px; border:1px solid var(--line); border-radius:8px;">
           <span style="font-family:'Cormorant Garamond', serif; font-size:30px; font-weight:600; color:var(--accent);">03</span>
-          <h3 style="font-size:18px; font-weight:600; color:var(--heading);">Military Cargo Employment</h3>
-          <p style="font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin:0;">Full VISA and military cargo employment with MARAD and MSC follows an established performance record.</p>
+          <h3 style="font-size:20px; font-weight:600; color:var(--heading);">Building the Pathway to SMR &amp; Next-Gen Fleet</h3>
+          <p style="font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin:0;">The operating platform we build today is the foundation for tomorrow &mdash; establishing the regulatory relationships, workforce, and governance structures required to lead the transformation of US maritime propulsion.</p>
         </div>
       </div>
 
-      <p style="font-size:15px; line-height:1.7; color:var(--ink-soft); margin:0; max-width:860px;">Clarksons East, our cargo advisor with direct access to USDA, MSC, and USTRANSCOM cargo channels, is developing employment relationships in parallel with our flag registration and VISA enrollment.</p>
-
-      <div style="background:var(--navy); border-radius:10px; padding:40px 44px; display:flex; flex-direction:column; gap:14px; margin-top:8px;">
+      <div style="background:var(--navy); border-radius:10px; padding:40px 44px; display:flex; flex-direction:column; gap:14px;">
         <span style="font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-bright);">The Long Game &mdash; Advanced Propulsion</span>
-        <p style="font-size:15.5px; line-height:1.7; color:#D6DBF5; margin:0; max-width:820px;">In June 2026, MARAD published Request for Information MARAD-2026-0729, seeking commercial perspectives on a system-centric Small Modular Reactor concept for the US Marine Transportation System. Rich Ocean US Inc. responded, positioning as an operator-led integrator &mdash; the commercial maritime entity around which the technical, regulatory, insurance, and port-acceptance architecture of maritime nuclear propulsion can be organized.</p>
+        <p style="font-size:15.5px; line-height:1.7; color:#D6DBF5; margin:0; max-width:820px;">The US government has sought commercial perspectives on a system-centric Small Modular Reactor concept for the national marine transportation system. Rich Ocean US Inc. has positioned itself as an operator-led integrator &mdash; the commercial maritime entity around which the technical, regulatory, insurance, and port-acceptance architecture of maritime nuclear propulsion can be organized.</p>
         <p style="font-size:14.5px; line-height:1.7; color:#B4BDF3; margin:0; font-style:italic; max-width:760px;">Build the operating platform, establish the regulatory relationships, earn the government's trust &mdash; then apply that platform to the next generation.</p>
       </div>
     </div>
   </section>
 
+  <!-- CAPABILITIES -->
+  <section id="capabilities" class="ro-pad" style="width:100%; box-sizing:border-box; background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:104px 64px; display:flex; justify-content:center;">
+    <div style="width:100%; max-width:1200px; display:flex; flex-direction:column; gap:40px;">
+      <div style="max-width:780px; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);">Capabilities</span>
+        <h2 style="font-size:34px; font-weight:600; color:var(--heading);">An integrated maritime platform.</h2>
+        <p style="font-size:16.5px; line-height:1.7; color:var(--ink-soft); margin:0;">Today's maritime industry operates under increasingly complex demands &mdash; stricter regulation, decarbonization, technological change, and greater scrutiny from capital markets. We believe sustainable competitiveness comes not from optimizing assets, operations, capital, and innovation separately, but from designing and managing them as one integrated platform.</p>
+      </div>
+      <span style="font-size:12.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--heading); padding-bottom:14px; border-bottom:2px solid var(--line);">Maritime Asset Platform &mdash; Operations &amp; Services</span>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px,1fr)); gap:28px;">
+        <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:32px; display:flex; flex-direction:column; gap:12px;">
+          <span style="font-family:'Cormorant Garamond', serif; font-size:26px; font-weight:600; color:var(--accent);">01</span>
+          <h3 style="font-size:21px; font-weight:600; color:var(--heading);">Asset &amp; Ship Management</h3>
+          <p style="font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin:0;">Built on decades of hands-on operational and technical experience across a wide range of vessel types, Rich Ocean provides ship management with an unwavering commitment to safety, compliance, reliability, and environmental responsibility.</p>
+          <p style="font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin:0;">We evaluate newbuildings and secondhand vessels from commercial and environmental perspectives, support energy-efficiency retrofits, and manage specialized and next-generation vessels, including offshore support assets &mdash; with a lifecycle focus on preserving and enhancing long-term asset value.</p>
+        </div>
+        <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:32px; display:flex; flex-direction:column; gap:12px;">
+          <span style="font-family:'Cormorant Garamond', serif; font-size:26px; font-weight:600; color:var(--accent);">02</span>
+          <h3 style="font-size:21px; font-weight:600; color:var(--heading);">Ship Management &amp; Technical Services</h3>
+          <p style="font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin:0;">Practical, hands-on ship management founded on safety, compliance, and environmental stewardship.</p>
+          <p style="font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin:0;">Our services span the vessel lifecycle &mdash; daily operations and maintenance, newbuilding supervision, secondhand evaluation, technical due diligence, specification development, retrofit planning, and performance optimization.</p>
+        </div>
+        <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:32px; display:flex; flex-direction:column; gap:12px;">
+          <span style="font-family:'Cormorant Garamond', serif; font-size:26px; font-weight:600; color:var(--accent);">03</span>
+          <h3 style="font-size:21px; font-weight:600; color:var(--heading);">Operations &amp; Chartering Support</h3>
+          <p style="font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin:0;">In vessel operations, commercial management, and chartering, we focus not only on short-term utilization and market opportunity but on building resilient, sustainable operating models.</p>
+          <p style="font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin:0;">Long participation in international shipping markets has built trusted relationships with cargo owners, operators, and trading houses &mdash; a foundation for future investment and business development.</p>
+        </div>
+        <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:32px; display:flex; flex-direction:column; gap:12px;">
+          <span style="font-family:'Cormorant Garamond', serif; font-size:26px; font-weight:600; color:var(--accent);">04</span>
+          <h3 style="font-size:21px; font-weight:600; color:var(--heading);">Compliance &amp; Governance</h3>
+          <p style="font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin:0;">Rich Ocean operates under a transparent governance framework built on compliance with applicable domestic and international regulations.</p>
+          <p style="font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin:0;">By holding high standards in safety management, regulatory compliance, contract administration, and internal controls, we earn and preserve the trust of our customers, investors, and partners.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- HOW WE OPERATE -->
-  <section id="operate" style="width:100%; box-sizing:border-box; padding:104px 64px; display:flex; justify-content:center;">
-    <div style="width:100%; max-width:1200px; display:flex; flex-direction:column; gap:48px;">
+  <section id="operate" class="ro-pad" style="width:100%; box-sizing:border-box; padding:104px 64px; display:flex; justify-content:center;">
+    <div style="width:100%; max-width:1200px; display:flex; flex-direction:column; gap:40px;">
       <div style="max-width:720px; display:flex; flex-direction:column; gap:14px;">
         <span style="font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);">How We Operate</span>
         <h2 style="font-size:34px; font-weight:600; color:var(--heading);">Compliance is the strategy.</h2>
         <p style="font-size:16.5px; line-height:1.7; color:var(--ink-soft); margin:0;">Compliance is not a delegated legal requirement at Rich Ocean US Inc. &mdash; it is how this company earns the right to compete. We engage regulators before we are required to, communicate clearly, and document everything.</p>
       </div>
-
-      <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:24px;">
         <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:28px; display:flex; flex-direction:column; gap:10px;">
-          <h3 style="font-size:16.5px; font-weight:600; color:var(--heading);">Stewardship over speculation</h3>
-          <p style="font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;">Every regulatory relationship, crew hire, and compliance decision is made with the next five years in mind.</p>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--ink-soft);">01</span>
+          <h3 style="font-size:19px; font-weight:600; color:var(--heading);">Safety, Compliance &amp; Environmental Responsibility</h3>
+          <p style="font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;">We prioritize safety, adhere strictly to all regulations, and respect environmental stewardship, placing these at the core of our decision-making.</p>
         </div>
         <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:28px; display:flex; flex-direction:column; gap:10px;">
-          <h3 style="font-size:16.5px; font-weight:600; color:var(--heading);">Compliance as competitive advantage</h3>
-          <p style="font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;">Regulatory credibility is the business. We treat compliance as a source of strength, not a cost center.</p>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--ink-soft);">02</span>
+          <h3 style="font-size:19px; font-weight:600; color:var(--heading);">Integrity, Transparency &amp; Trust</h3>
+          <p style="font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;">We engage in open and honest dialogue, building strong and lasting trust with our stakeholders.</p>
         </div>
         <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:28px; display:flex; flex-direction:column; gap:10px;">
-          <h3 style="font-size:16.5px; font-weight:600; color:var(--heading);">Workforce first, always</h3>
-          <p style="font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;">US mariners are the reason the VISA program exists. We build relationships with US unions from the beginning.</p>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--ink-soft);">03</span>
+          <h3 style="font-size:19px; font-weight:600; color:var(--heading);">Capital Discipline</h3>
+          <p style="font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;">With a long-term perspective, we maintain rigorous capital discipline to support sustainable value creation.</p>
         </div>
         <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:28px; display:flex; flex-direction:column; gap:10px;">
-          <h3 style="font-size:16.5px; font-weight:600; color:var(--heading);">Partnership without dependency</h3>
-          <p style="font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;">We work alongside MARAD, MSC, USCG, and ABS, built on performance and predictability.</p>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--ink-soft);">04</span>
+          <h3 style="font-size:19px; font-weight:600; color:var(--heading);">Execution Excellence</h3>
+          <p style="font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;">We deliver high-quality performance across finance, chartering, and vessel management through deep expertise in each field.</p>
         </div>
         <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:28px; display:flex; flex-direction:column; gap:10px;">
-          <h3 style="font-size:16.5px; font-weight:600; color:var(--heading);">Disciplined execution</h3>
-          <p style="font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;">We say less than we know and deliver more than we promise. We do not overstate our position or readiness.</p>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--ink-soft);">05</span>
+          <h3 style="font-size:19px; font-weight:600; color:var(--heading);">Long-Term Partnerships</h3>
+          <p style="font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;">We build enduring relationships that enable mutual growth with customers, investors, and maritime stakeholders.</p>
+        </div>
+        <div style="background:var(--white); border:1px solid var(--line); border-radius:8px; padding:28px; display:flex; flex-direction:column; gap:10px;">
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--ink-soft);">06</span>
+          <h3 style="font-size:19px; font-weight:600; color:var(--heading);">Measurable Innovation</h3>
+          <p style="font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;">We pursue innovation with clear, quantifiable outcomes, continuously enhancing value for our clients and contributing to the advancement of the maritime industry.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- LEADERSHIP -->
-  <section id="leadership" style="width:100%; box-sizing:border-box; background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:104px 64px; display:flex; justify-content:center;">
+  <section id="leadership" class="ro-pad" style="width:100%; box-sizing:border-box; background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:104px 64px; display:flex; justify-content:center;">
     <div style="width:100%; max-width:1200px; display:flex; flex-direction:column; gap:48px;">
       <div style="max-width:720px; display:flex; flex-direction:column; gap:14px;">
         <span style="font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);">Our Leadership</span>
         <h2 style="font-size:34px; font-weight:600; color:var(--heading);">The people accountable for performance.</h2>
       </div>
 
-      <div style="display:flex; gap:40px; align-items:flex-start;">
+      <div class="ro-stack" style="display:flex; gap:40px; align-items:flex-start;">
         <img src="assets/philip-sobeck.jpg" alt="Philip Sobeck" style="width:180px; height:180px; object-fit:cover; border-radius:8px; flex-shrink:0;">
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <div>
-            <h3 style="font-size:22px; font-weight:600; color:var(--heading);">Philip Sobeck</h3>
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <h3 style="font-size:26px; font-weight:600; color:var(--heading);">Philip Sobeck</h3>
             <span style="font-size:14.5px; color:var(--accent); font-weight:600;">President &amp; Chief Executive Officer</span>
           </div>
           <p style="font-size:15px; line-height:1.7; color:var(--ink-soft); margin:0; max-width:760px;">A retired Rear Admiral of the United States Navy, Mr. Sobeck brings more than 36 years of service leading complex maritime and logistics organizations. He commanded Commander Logistics Group Western Pacific in Singapore, served as a Strategic Director at US Transportation Command, and most recently commanded Military Sealift Command &mdash; a fleet of more than 150 vessels operating daily worldwide.</p>
@@ -215,44 +341,46 @@
         </div>
       </div>
 
-      <div style="display:flex; gap:40px; align-items:center; padding-top:40px; border-top:1px solid var(--line);">
-        <div style="width:180px; height:180px; flex-shrink:0; border-radius:8px; background:var(--navy); display:flex; align-items:center; justify-content:center;">
-          <span style="font-family:'Cormorant Garamond', serif; font-size:56px; font-weight:600; color:var(--white); letter-spacing:0.04em;">JD</span>
+      <div class="ro-stack" style="display:flex; gap:40px; align-items:flex-start; padding-top:40px; border-top:1px solid var(--line);">
+        <div style="width:180px; height:180px; flex-shrink:0; border-radius:8px; border:1px dashed #8F9AE0; background:var(--white); display:flex; align-items:center; justify-content:center;">
+          <span style="font-size:13px; color:var(--ink-soft); font-style:italic;">Photo to come</span>
         </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <h3 style="font-size:22px; font-weight:600; color:var(--heading);">Joseph Darlak</h3>
-          <span style="font-size:14.5px; color:var(--accent); font-weight:600;">Director of Operations</span>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <h3 style="font-size:26px; font-weight:600; color:var(--heading);">Capt. Joe Darlak</h3>
+            <span style="font-size:14.5px; color:var(--accent); font-weight:600;">Director of Operations &amp; Designated Person Ashore</span>
+          </div>
+          <p style="font-size:15px; line-height:1.7; color:var(--ink-soft); margin:0; max-width:760px;">Captain Darlak serves as Director of Operations and Designated Person Ashore (DPA) for Rich Ocean US Inc., holding direct responsibility for the safety management system, ISM Code compliance, and vessel operational oversight. As DPA, he is the direct link between shipboard management and company leadership, ensuring all vessels operate within the highest standards of safety, regulatory compliance, and environmental stewardship.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" style="width:100%; box-sizing:border-box; padding:104px 64px; display:flex; justify-content:center;">
-    <div style="width:100%; max-width:1200px; display:flex; gap:72px;">
-
+  <section id="contact" class="ro-pad" style="width:100%; box-sizing:border-box; padding:104px 64px; display:flex; justify-content:center;">
+    <div class="ro-stack" style="width:100%; max-width:1200px; display:flex; gap:72px;">
       <div style="flex:1; display:flex; flex-direction:column; gap:22px;">
         <span style="font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);">Contact</span>
-        <h2 style="font-size:32px; font-weight:600; color:var(--heading);">Let's talk.</h2>
+        <h2 style="font-size:34px; font-weight:600; color:var(--heading);">Let's talk.</h2>
         <p style="font-size:16px; line-height:1.6; color:var(--ink-soft); margin:0; max-width:420px;">For partnership, cargo employment, or press inquiries, reach out directly.</p>
         <div style="display:flex; flex-direction:column; gap:14px; margin-top:8px;">
           <div style="display:flex; gap:12px; align-items:flex-start;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" style="margin-top:2px; flex-shrink:0;"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" aria-hidden="true" style="margin-top:2px; flex-shrink:0;"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
             <span style="font-size:15px; color:var(--ink);">+1 571-309-1031 (WhatsApp)</span>
           </div>
           <div style="display:flex; gap:12px; align-items:flex-start;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" style="margin-top:2px; flex-shrink:0;"><path d="M4 4h16v16H4z M4 6l8 7 8-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span style="font-size:15px; color:var(--ink);">contact@richocean.us</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" aria-hidden="true" style="margin-top:2px; flex-shrink:0;"><path d="M4 4h16v16H4z M4 6l8 7 8-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <a href="mailto:contact@richocean.us" style="font-size:15px; color:var(--ink);">contact@richocean.us</a>
           </div>
           <div style="display:flex; gap:12px; align-items:flex-start;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" style="margin-top:2px; flex-shrink:0;"><path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.5C5 14.6 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" aria-hidden="true" style="margin-top:2px; flex-shrink:0;"><path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.5C5 14.6 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span style="font-size:15px; color:var(--ink); line-height:1.5;">4900 O'Hear Ave, Suite 100, PMB #7006<br>North Charleston, SC 29405</span>
           </div>
         </div>
       </div>
 
       <form style="flex:1; display:flex; flex-direction:column; gap:18px; background:var(--white); border:1px solid var(--line); border-radius:12px; padding:40px;">
-        <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:16px;">
           <div style="display:flex; flex-direction:column; gap:6px;">
             <label for="name" style="font-size:13px; font-weight:600; color:var(--ink);">Name</label>
             <input id="name" type="text" placeholder="Jane Doe" style="font-size:15px; padding:11px 12px; border:1px solid var(--line); border-radius:6px; font-family:inherit;">
@@ -270,9 +398,9 @@
           <label for="topic" style="font-size:13px; font-weight:600; color:var(--ink);">Inquiry type</label>
           <select id="topic" style="font-size:15px; padding:11px 12px; border:1px solid var(--line); border-radius:6px; font-family:inherit; background:var(--white);">
             <option>Partnership &amp; cargo opportunities</option>
-            <option>Investor interest</option>
+            <option>VISA / Government cargo employment</option>
+            <option>Investment inquiry</option>
             <option>Press &amp; media</option>
-            <option>Careers</option>
             <option>Other</option>
           </select>
         </div>
@@ -282,12 +410,11 @@
         </div>
         <button type="button" style="background:var(--navy); color:var(--white); font-weight:600; font-size:15px; padding:14px; border:none; border-radius:6px; cursor:pointer; font-family:inherit;">Send inquiry</button>
       </form>
-
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer style="width:100%; box-sizing:border-box; background:var(--navy-deep); padding:64px 64px 32px; display:flex; justify-content:center;">
+  <footer class="ro-pad" style="width:100%; box-sizing:border-box; background:var(--navy-deep); padding:64px 64px 32px; display:flex; justify-content:center;">
     <div style="width:100%; max-width:1200px; display:flex; flex-direction:column; gap:40px;">
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px;">
         <div style="display:flex; flex-direction:column; gap:12px; max-width:320px;">
@@ -301,9 +428,10 @@
           <div style="display:flex; flex-direction:column; gap:10px;">
             <span style="font-size:12.5px; font-weight:600; color:var(--white); letter-spacing:0.08em; text-transform:uppercase;">Company</span>
             <a href="#about" style="font-size:14px; color:#B4BDF3;">About</a>
+            <a href="#fleet" style="font-size:14px; color:#B4BDF3;">Fleet</a>
             <a href="#opportunity" style="font-size:14px; color:#B4BDF3;">The Opportunity</a>
+            <a href="#capabilities" style="font-size:14px; color:#B4BDF3;">Capabilities</a>
             <a href="#leadership" style="font-size:14px; color:#B4BDF3;">Leadership</a>
-            <a href="#contact" style="font-size:14px; color:#B4BDF3;">Contact</a>
           </div>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <span style="font-size:12.5px; font-weight:600; color:var(--white); letter-spacing:0.08em; text-transform:uppercase;">Legal</span>
@@ -314,8 +442,8 @@
       </div>
       <div style="width:100%; height:1px; background:var(--line-dark);"></div>
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-        <span style="font-size:13px; color:#8F9AE0;">&copy; [YEAR] Rich Ocean US Inc. All rights reserved.</span>
-        <span style="font-size:13px; color:#8F9AE0;">4900 O'Hear Ave, Suite 100, PMB #7006, North Charleston, SC 29405</span>
+        <span style="font-size:13px; color:#B4BDF3;">&copy; 2026 Rich Ocean US Inc. All rights reserved.</span>
+        <span style="font-size:13px; color:#B4BDF3;">4900 O'Hear Ave, Suite 100, PMB #7006, North Charleston, SC 29405</span>
       </div>
     </div>
   </footer>
